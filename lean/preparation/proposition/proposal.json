@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove that $a(n)>0$ for every $n\\in\\mathbb{N}$, including $n=0$, where $a(n)$ is the least admissible positive multiplier defined below, with failure value $-1$.",
+      "id": "positivity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < oeisA400520 n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take $\\mathbb{N}=\\{0,1,2,\\ldots\\}$. For $x\\in\\mathbb{N}$, $\\operatorname{Sq}(x)$ means $x=s^2$ for some $s\\in\\mathbb{N}$,",
+      "id": "square",
+      "lean_fragment": "def oeisA400520Square (x : ℕ) : Prop := ∃ s : ℕ, x = s ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\operatorname{Tri}(x)$ means $2x=t(t+1)$ for some $t\\in\\mathbb{N}$.",
+      "id": "triangular",
+      "lean_fragment": "def oeisA400520Triangular (x : ℕ) : Prop := ∃ t : ℕ, 2 * x = t * (t + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n,k\\in\\mathbb{N}$, define\n$$\n\\begin{aligned}\nP(n,k) \\iff {}&\n  \\bigl(\\operatorname{Sq}(nk)\\lor\\operatorname{Sq}(nk+1)\\bigr)\\\\\n  &{}\\land\\bigl(\\operatorname{Tri}(nk)\\lor\\operatorname{Tri}(nk+1)\\bigr).\n\\end{aligned}\n$$\n\nThe choices between $nk$ and $nk+1$ are independent.",
+      "id": "independent-tests",
+      "lean_fragment": "def oeisA400520Admissible (n k : ℕ) : Prop :=\n  (oeisA400520Square (n * k) ∨ oeisA400520Square (n * k + 1)) ∧\n    (oeisA400520Triangular (n * k) ∨ oeisA400520Triangular (n * k + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $K_n=\\{k\\in\\mathbb{N}\\mid k\\ge 1,\\ P(n,k)\\}$ and define the integer $a(n)$ by\n$$\na(n)=\n\\begin{cases}\n\\min K_n,& K_n\\ne\\varnothing,\\\\\n-1,& K_n=\\varnothing.\n\\end{cases}\n$$",
+      "id": "least-positive-multiplier",
+      "lean_fragment": "noncomputable def oeisA400520 (n : ℕ) : ℤ := by\n  classical\n  exact if h : ∃ k : ℕ, 1 ≤ k ∧ oeisA400520Admissible n k then (Nat.find h : ℤ) else -1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b309af6fba7eba33260dc39c948b4593218fd6f1",
+  "reading": {
+    "en": {
+      "contribution": "The formal target defines both tests over natural numbers, then uses the least positive admissible multiplier as an integer sequence value. Its sole proposition is universal strict positivity, including the index zero.",
+      "credit": "Alex Ratushnyak posed the conjecture in OEIS A400520. The later OEIS entry credits Jamar Johnson with a Lean 4 proof. The fixed Trureturing declaration supplies the positivity clause used by the proposed Lean4Human solution.",
+      "motivation": "OEIS A400520 chooses the smallest positive multiplier satisfying a square test and a triangular test. Ratushnyak asked whether the resulting sequence is positive at every natural index.",
+      "statement": "Prove that $a(n)>0$ for every $n\\in\\mathbb{N}$, including $n=0$, where $a(n)$ is the least admissible positive multiplier defined below, with failure value $-1$.",
+      "title": "Ratushnyak’s positivity conjecture for OEIS A400520"
+    },
+    "zh": {
+      "contribution": "形式化分别在自然数上定义两个判定，并取合格正乘数的最小值作为整数数列项。目标断言所有自然数下标处严格为正，包含下标零。",
+      "credit": "Alex Ratushnyak 在 OEIS A400520 提出猜想。后续 OEIS 条目将一个 Lean 4 证明归功于 Jamar Johnson。拟提交的 Lean4Human 解答引用 Trureturing 固定声明的全称正性分量。",
+      "motivation": "OEIS A400520 在同时满足平方和三角判定的正乘数中取最小值。Ratushnyak 猜想该数列在每个自然数下标处都取正值。",
+      "statement": "证明对每个 $n\\in\\mathbb{N}$（包括 $n=0$）都有 $a(n)>0$。数列项 $a(n)$ 取下文定义的最小合格正乘数，无合格正乘数时取 $-1$。",
+      "title": "Ratushnyak 的 OEIS A400520 正性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-163123-3EAA-RatushnyakA400520PositiveMultipliers",
+  "review_scope": {
+    "boundary_cases": "The input index may be zero, for which k = 1 is admissible. The multiplier itself must be positive. The definition retains −1 for an empty admissible set.",
+    "correspondence": {
+      "conclusion": "The single proposition universally asserts that oeisA400520 n is strictly positive in the integers.",
+      "correspondence": "Every displayed mathematical condition in the two translations agrees with the frozen definitions and the OEIS conventions supported by OFFSET, DATA, EXAMPLE and PROG.",
+      "definitions": "The source square and triangular tests use natural witnesses. Each independently tests the product or its successor. The sequence takes a minimum over positive admissible multipliers.",
+      "hypotheses": "The only input domain is the natural numbers including zero. The bound k ≥ 1 restricts candidate multipliers inside the sequence.",
+      "reviewer": "site-review-aK5N-Q_DH5T0y4WVDv-GXJOp_P-0tK6ZI4d0yNE8MWE",
+      "scope": "The target is the full positivity conjecture. The related Trureturing question on infinitely many multipliers per positive index has a separate dossier locator.",
+      "source_statement": "OEIS A400520 revision 22 records the positivity conjecture in COMMENTS. NAME gives the sequence rule, and OFFSET starts the index at zero."
+    },
+    "dependencies": "The frozen target imports Mathlib and uses natural arithmetic, classical decidability and Nat.find. The Trureturing declaration is cited by the separate solution.",
+    "domains": "Both arithmetic predicates take natural numbers and bind natural witnesses. The sequence is integer-valued to accommodate the failure value.",
+    "nonvacuity": "For n = 0, both predicates hold at the product zero. For n = 3 and k = 1, the two predicates hold at different arguments.",
+    "preparer": "site-publication-b309af6fba7eba33260dc39c948b4593218fd6f1",
+    "reviewer": "site-review-aK5N-Q_DH5T0y4WVDv-GXJOp_P-0tK6ZI4d0yNE8MWE",
+    "source_sha256": "a950e66d13d2ccd1da8d9948b91797d5a8d52936fdcb4651aac53fd598d45dd4",
+    "target_digest": "190e5f93af281d2ef7aa1c606d469a36e7b6104b851cd2f9fb2c21984cc71c8d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alex Ratushnyak"
+    ],
+    "locator": "OEIS A400520, revision 22 (14 November 2026), COMMENTS, “Conjecture: a(n) > 0.” NAME gives the two tests and the failure value. OFFSET, DATA, EXAMPLE and PROG fix the index and multiplier conventions.",
+    "path": "README.md",
+    "prior_credit": "Alex Ratushnyak proposed the conjecture in OEIS A400520. The archived OEIS COMMENTS update dated 29 November 2026 credits Jamar Johnson with a Lean 4 proof of $a(n)>0$. The fixed Trureturing theorem proves positivity and the least-positive-witness specification at every natural index, and gives $a(0)=a(1)=1$.\n\nAlex Ratushnyak 在 OEIS A400520 提出这项猜想。存档条目 2026 年 11 月 29 日的 COMMENTS 更新注明 Jamar Johnson 给出了 $a(n)>0$ 的 Lean 4 证明。Trureturing 的固定定理证明了全部自然数下标的正性和最小正乘数刻画，并给出 $a(0)=a(1)=1$。",
+    "revision": "b309af6fba7eba33260dc39c948b4593218fd6f1",
+    "sha256": "a950e66d13d2ccd1da8d9948b91797d5a8d52936fdcb4651aac53fd598d45dd4"
+  },
+  "source_digest": "a950e66d13d2ccd1da8d9948b91797d5a8d52936fdcb4651aac53fd598d45dd4",
+  "sources": {
+    "README.md": {
+      "sha256": "a950e66d13d2ccd1da8d9948b91797d5a8d52936fdcb4651aac53fd598d45dd4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Squares have natural roots, including zero. -/\ndef oeisA400520Square (x : ℕ) : Prop := ∃ s : ℕ, x = s ^ 2\n\n/-- Triangular numbers have natural indices, including zero. -/\ndef oeisA400520Triangular (x : ℕ) : Prop := ∃ t : ℕ, 2 * x = t * (t + 1)\n\n/-- The choice of product or successor is independent in the two tests. -/\ndef oeisA400520Admissible (n k : ℕ) : Prop :=\n  (oeisA400520Square (n * k) ∨ oeisA400520Square (n * k + 1)) ∧\n    (oeisA400520Triangular (n * k) ∨ oeisA400520Triangular (n * k + 1))\n\n/-- The least positive admissible multiplier, with failure value −1. -/\nnoncomputable def oeisA400520 (n : ℕ) : ℤ := by\n  classical\n  exact if h : ∃ k : ℕ, 1 ≤ k ∧ oeisA400520Admissible n k then (Nat.find h : ℤ) else -1\n\n/-- The positivity conjecture in OEIS A400520. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < oeisA400520 n\n",
+    "state": "preparing",
+    "target_digest": "190e5f93af281d2ef7aa1c606d469a36e7b6104b851cd2f9fb2c21984cc71c8d"
+  },
+  "target_id": "proposition"
+}
