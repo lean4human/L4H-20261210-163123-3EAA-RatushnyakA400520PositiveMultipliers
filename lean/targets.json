@@ -24,6 +24,30 @@
           "value": "正性保证每个下标都至少有一个正乘数通过两个判定，因此最小合格正乘数总是存在，数列不会取到无解时的值 $-1$。"
         }
       },
+      "review": {
+        "boundary_cases": "The input index may be zero, for which k = 1 is admissible. The multiplier itself must be positive. The definition retains −1 for an empty admissible set.",
+        "correspondence": {
+          "conclusion": "The single proposition universally asserts that oeisA400520 n is strictly positive in the integers.",
+          "correspondence": "Every displayed mathematical condition in the two translations agrees with the frozen definitions and the OEIS conventions supported by OFFSET, DATA, EXAMPLE and PROG.",
+          "definitions": "The source square and triangular tests use natural witnesses. Each independently tests the product or its successor. The sequence takes a minimum over positive admissible multipliers.",
+          "hypotheses": "The only input domain is the natural numbers including zero. The bound k ≥ 1 restricts candidate multipliers inside the sequence.",
+          "reviewer": "site-review-aK5N-Q_DH5T0y4WVDv-GXJOp_P-0tK6ZI4d0yNE8MWE",
+          "scope": "The target is the full positivity conjecture. The related Trureturing question on infinitely many multipliers per positive index has a separate dossier locator.",
+          "source_statement": "OEIS A400520 revision 22 records the positivity conjecture in COMMENTS. NAME gives the sequence rule, and OFFSET starts the index at zero."
+        },
+        "dependencies": "The frozen target imports Mathlib and uses natural arithmetic, classical decidability and Nat.find. The Trureturing declaration is cited by the separate solution.",
+        "domains": "Both arithmetic predicates take natural numbers and bind natural witnesses. The sequence is integer-valued to accommodate the failure value.",
+        "evidence": {
+          "audit_sha256": "abab687e20f83f452a74deab3133d700a599751309b79d760b2f836cd47e8ab4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "65afb39c65fe9c4da1326b5f31b57abc2e53a22ee02cb06e24a46a6d23e22857"
+        },
+        "nonvacuity": "For n = 0, both predicates hold at the product zero. For n = 3 and k = 1, the two predicates hold at different arguments.",
+        "preparer": "site-publication-b309af6fba7eba33260dc39c948b4593218fd6f1",
+        "reviewer": "site-review-aK5N-Q_DH5T0y4WVDv-GXJOp_P-0tK6ZI4d0yNE8MWE",
+        "source_sha256": "a950e66d13d2ccd1da8d9948b91797d5a8d52936fdcb4651aac53fd598d45dd4",
+        "target_digest": "190e5f93af281d2ef7aa1c606d469a36e7b6104b851cd2f9fb2c21984cc71c8d"
+      },
       "source": {
         "authors": [
           "Alex Ratushnyak"
@@ -34,7 +58,7 @@
         "revision": "b309af6fba7eba33260dc39c948b4593218fd6f1",
         "sha256": "a950e66d13d2ccd1da8d9948b91797d5a8d52936fdcb4651aac53fd598d45dd4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "190e5f93af281d2ef7aa1c606d469a36e7b6104b851cd2f9fb2c21984cc71c8d"
     }
   }
