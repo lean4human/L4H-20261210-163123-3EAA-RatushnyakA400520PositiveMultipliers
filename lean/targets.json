@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-163123-3EAA-RatushnyakA400520PositiveMultipliers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that $a(n)>0$ for every $n\\in\\mathbb{N}$, including $n=0$, where $a(n)$ is the least admissible positive multiplier defined below, with failure value $-1$.",
+          "title": "Ratushnyak’s positivity conjecture for OEIS A400520",
+          "value": "Positivity guarantees that for every index at least one positive multiplier passes both tests, so the least such multiplier exists and the sequence never takes its failure value $-1$."
+        },
+        "zh": {
+          "statement": "证明对每个 $n\\in\\mathbb{N}$（包括 $n=0$）都有 $a(n)>0$。数列项 $a(n)$ 取下文定义的最小合格正乘数，无合格正乘数时取 $-1$。",
+          "title": "Ratushnyak 的 OEIS A400520 正性猜想",
+          "value": "正性保证每个下标都至少有一个正乘数通过两个判定，因此最小合格正乘数总是存在，数列不会取到无解时的值 $-1$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alex Ratushnyak"
+        ],
+        "locator": "OEIS A400520, revision 22 (14 November 2026), COMMENTS, “Conjecture: a(n) > 0.” NAME gives the two tests and the failure value. OFFSET, DATA, EXAMPLE and PROG fix the index and multiplier conventions.",
+        "path": "README.md",
+        "prior_credit": "Alex Ratushnyak proposed the conjecture in OEIS A400520. The archived OEIS COMMENTS update dated 29 November 2026 credits Jamar Johnson with a Lean 4 proof of $a(n)>0$. The fixed Trureturing theorem proves positivity and the least-positive-witness specification at every natural index, and gives $a(0)=a(1)=1$.\n\nAlex Ratushnyak 在 OEIS A400520 提出这项猜想。存档条目 2026 年 11 月 29 日的 COMMENTS 更新注明 Jamar Johnson 给出了 $a(n)>0$ 的 Lean 4 证明。Trureturing 的固定定理证明了全部自然数下标的正性和最小正乘数刻画，并给出 $a(0)=a(1)=1$。",
+        "revision": "b309af6fba7eba33260dc39c948b4593218fd6f1",
+        "sha256": "a950e66d13d2ccd1da8d9948b91797d5a8d52936fdcb4651aac53fd598d45dd4"
+      },
+      "state": "preparing",
+      "target_digest": "190e5f93af281d2ef7aa1c606d469a36e7b6104b851cd2f9fb2c21984cc71c8d"
+    }
+  }
 }
