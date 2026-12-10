@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The offset begins at zero. At n = 0, k = 1 gives product zero, with both witnesses equal to zero.",
+      "clause": "positivity",
+      "conclusion": "The relation a(n) > 0 is exactly Lean’s 0 < oeisA400520 n, with both sides compared in the integers.",
+      "definitions": "The displayed a(n) and the Lean application oeisA400520 n refer to the integer sequence given by the two branches.",
+      "dependencies": "The proposition depends on oeisA400520, which depends on admissibility and on the natural least-witness operator.",
+      "hypotheses": "There is no restriction on the universally quantified index beyond its natural number domain. The condition k ≥ 1 belongs to the sequence definition.",
+      "nonvacuity": "The domain contains zero and one. A value in the failure branch would be −1 and would violate strict positivity.",
+      "quantifiers": "The phrase every natural index is represented by the outer universal binder over ℕ, with the index zero included.",
+      "scope_and_credit": "OEIS COMMENTS attributes the conjecture to Ratushnyak through the entry. The fixed Trureturing theorem supplies universal positivity and additionally gives the least-witness specification and the first two values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At x = 0 the root zero is permitted. At x = 1 the root one witnesses squareness, as required at the initial indices.",
+      "clause": "square",
+      "conclusion": "oeisA400520Square x holds precisely when there is a natural s satisfying the displayed square equation.",
+      "definitions": "The source square test is expressed by the natural number equality x = s², with exponent two on the root s.",
+      "dependencies": "This definition uses natural numbers, exponentiation, equality and existential quantification.",
+      "hypotheses": "The displayed convention includes zero in ℕ and assumes only that x and the root are natural numbers.",
+      "nonvacuity": "The square predicate is witnessed by x = 4 and s = 2 in the source’s n = 3 example.",
+      "quantifiers": "For any natural x, the square predicate existentially binds a natural root s for that x.",
+      "scope_and_credit": "OEIS NAME supplies the square test. The frozen manuscript spells out its arithmetic definition, matching lines 29–30 of the fixed Trureturing file.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At x = 0 the witness t = 0 gives equality. At x = 1 the witness t = 1 gives equality.",
+      "clause": "triangular",
+      "conclusion": "oeisA400520Triangular x holds precisely when some natural t satisfies the doubled triangular-number equation.",
+      "definitions": "The natural equality 2x = t(t + 1) expresses the triangular-number formula without division.",
+      "dependencies": "This predicate uses natural addition and multiplication, equality and an existential binder.",
+      "hypotheses": "The value x and witness t are natural numbers. In particular, the triangular index may be zero.",
+      "nonvacuity": "In the n = 3 source example, triangularity of x = 3 is witnessed by t = 2.",
+      "quantifiers": "For any natural x, the triangular predicate existentially binds a natural index t for that x.",
+      "scope_and_credit": "OEIS NAME supplies the triangular test. The frozen arithmetic definition also appears in the fixed Trureturing file at lines 32–33.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 3 and k = 1, the successor 4 supplies the square and the product 3 supplies the triangle. OEIS EXAMPLE gives this case.",
+      "clause": "independent-tests",
+      "conclusion": "A square at either argument and a triangular number at either argument jointly suffice. The two chosen arguments may differ.",
+      "definitions": "The product n * k and its successor are the two arguments tested in each disjunction. The disjunctions are joined by conjunction.",
+      "dependencies": "The clause uses the previously defined square and triangular predicates and natural multiplication and successor.",
+      "hypotheses": "The predicate itself accepts any natural arguments n and k. Positivity of the multiplier is imposed in the sequence definition.",
+      "nonvacuity": "The pair n = 5 and k = 3 satisfies the tests because 16 is a square and 15 is triangular, matching OEIS EXAMPLE.",
+      "quantifiers": "Admissibility has two natural arguments n and k. Each predicate application has its own existential witness.",
+      "scope_and_credit": "The two occurrences of either in OEIS NAME and the mixed examples at HTML lines 250 and 252 support the exact independent alternatives.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The filter excludes k = 0. At n = 0, k = 1 passes and is least. The first two OEIS DATA values are both one.",
+      "clause": "least-positive-multiplier",
+      "conclusion": "The chosen minimum is coerced from ℕ to ℤ. The other branch returns the integer −1, matching the frozen cases.",
+      "definitions": "K_n is exactly the set of natural k satisfying the branch condition. Nat.find selects its least element when the existence proof is available.",
+      "dependencies": "The sequence uses oeisA400520Admissible, classical decidability of the existence condition, and the natural least-witness operator Nat.find.",
+      "hypotheses": "The nonempty case requires a positive admissible multiplier. The empty case applies when no such multiplier exists.",
+      "nonvacuity": "When n = 0, k = 1 belongs to K_n. The least branch therefore has an ordinary admissible input under the source convention.",
+      "quantifiers": "For each natural input n the branch condition existentially quantifies a natural k with 1 ≤ k and P(n,k).",
+      "scope_and_credit": "OEIS NAME supplies the minimum and failure value. DATA, EXAMPLE and PROG support the positive convention, accounted for by frozen Lean lines 15–17.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "65afb39c65fe9c4da1326b5f31b57abc2e53a22ee02cb06e24a46a6d23e22857",
+  "repository": "lean4human/L4H-20261210-163123-3EAA-RatushnyakA400520PositiveMultipliers",
+  "reviewer_operation": "site-review-aK5N-Q_DH5T0y4WVDv-GXJOp_P-0tK6ZI4d0yNE8MWE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "OEIS A400520 NAME and COMMENTS state the sequence rule and its strict positivity conjecture, with OFFSET fixing the first index. DATA, EXAMPLE and PROG support the positive-multiplier convention and the independent alternatives. The five anchored clauses cover the universal conjecture, both number predicates, their independent application, and both branches of the integer minimum rule. The neighboring infinitude question occurs in the later Trureturing dossier and has a separate scope.",
+  "source_digest": "a950e66d13d2ccd1da8d9948b91797d5a8d52936fdcb4651aac53fd598d45dd4",
+  "target_id": "proposition"
+}
